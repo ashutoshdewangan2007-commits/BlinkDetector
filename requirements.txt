@@ -1,0 +1,14 @@
+Flask
+Flask-CORS
+opencv-python
+numpy
+pyautogui
+requests
+deepface
+
+Pinning specific versions to prevent Protobuf conflicts
+
+tensorflow==2.15.0
+tf-keras==2.15.0
+mediapipe
+protobuf==4.25.3

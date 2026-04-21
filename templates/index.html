@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11-Mode Blink Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; }
+        #video-feed { width: 100%; border: 4px solid #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+        .mode-btn { transition: all 0.2s; }
+        .mode-btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="p-4 sm:p-8 min-h-screen text-white">
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Left Col: Video -->
+        <div class="flex flex-col space-y-4">
+            <h1 class="text-3xl font-extrabold text-blue-400">👁️ 11-Mode Blink Studio</h1>
+            <div class="rounded-xl overflow-hidden bg-black">
+                <img id="video-feed" src="http://127.0.0.1:5000/video_feed" alt="Video Stream">
+            </div>
+            <div id="status-bar" class="bg-gray-800 p-3 rounded-lg text-center text-gray-300 font-mono">
+                System Ready. Select a Mode.
+            </div>
+        </div>
+
+        <!-- Right Col: Controls -->
+        <div class="space-y-6">
+            <h2 class="text-xl font-bold text-gray-400 border-b border-gray-700 pb-2">Select Operation Mode</h2>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <!-- 1. Basic -->
+                <button onclick="setMode('BASIC')" class="mode-btn bg-gray-700 hover:bg-gray-600 p-4 rounded-lg text-left">
+                    <div class="font-bold text-white">1. Basic Counter</div>
+                    <div class="text-xs text-gray-400">Simple blink counting</div>
+                </button>
+                
+                <!-- 2. Driver -->
+                <button onclick="setMode('DRIVER')" class="mode-btn bg-red-900 hover:bg-red-800 p-4 rounded-lg text-left border border-red-700">
+                    <div class="font-bold text-red-100">2. Driver Safety</div>
+                    <div class="text-xs text-red-300">Drowsiness alarm</div>
+                </button>
+
+                <!-- 3. Focus -->
+                <button onclick="setMode('FOCUS')" class="mode-btn bg-purple-900 hover:bg-purple-800 p-4 rounded-lg text-left border border-purple-700">
+                    <div class="font-bold text-purple-100">3. Focus Tracker</div>
+                    <div class="text-xs text-purple-300">Attention score</div>
+                </button>
+
+                <!-- 4. Liveness -->
+                <button onclick="setMode('LIVENESS')" class="mode-btn bg-blue-900 hover:bg-blue-800 p-4 rounded-lg text-left border border-blue-700">
+                    <div class="font-bold text-blue-100">4. Liveness Check</div>
+                    <div class="text-xs text-blue-300">Security challenge</div>
+                </button>
+
+                <!-- 5. Health -->
+                <button onclick="setMode('HEALTH')" class="mode-btn bg-green-900 hover:bg-green-800 p-4 rounded-lg text-left border border-green-700">
+                    <div class="font-bold text-green-100">5. Health Coach</div>
+                    <div class="text-xs text-green-300">20-20-20 Rule</div>
+                </button>
+
+                <!-- 6. Morse -->
+                <button onclick="setMode('MORSE')" class="mode-btn bg-yellow-900 hover:bg-yellow-800 p-4 rounded-lg text-left border border-yellow-700">
+                    <div class="font-bold text-yellow-100">6. Morse Code</div>
+                    <div class="text-xs text-yellow-300">Blink to text</div>
+                </button>
+
+                <!-- 7. Dino -->
+                <button onclick="setMode('DINO')" class="mode-btn bg-orange-800 hover:bg-orange-700 p-4 rounded-lg text-left">
+                    <div class="font-bold text-white">7. Dino Game</div>
+                    <div class="text-xs text-gray-300">Blink to Jump (Space)</div>
+                </button>
+
+                <!-- 8. Mouse -->
+                <button onclick="setMode('MOUSE')" class="mode-btn bg-teal-800 hover:bg-teal-700 p-4 rounded-lg text-left">
+                    <div class="font-bold text-white">8. Mouse Click</div>
+                    <div class="text-xs text-gray-300">Blink to Left Click</div>
+                </button>
+
+                <!-- 9. Smart Home -->
+                <button onclick="setMode('SMART_HOME')" class="mode-btn bg-indigo-800 hover:bg-indigo-700 p-4 rounded-lg text-left">
+                    <div class="font-bold text-white">9. Smart Home</div>
+                    <div class="text-xs text-gray-300">Double blink toggle</div>
+                </button>
+
+                <!-- 10. Graph -->
+                <button onclick="setMode('GRAPH')" class="mode-btn bg-pink-900 hover:bg-pink-800 p-4 rounded-lg text-left border border-pink-700">
+                    <div class="font-bold text-pink-100">10. Data Graph</div>
+                    <div class="text-xs text-pink-300">Live BPM Chart</div>
+                </button>
+
+                <!-- 11. AGE & EMOTION -->
+                <button onclick="setMode('AGE_EMOTION')" class="mode-btn col-span-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 p-4 rounded-lg text-center shadow-lg border border-cyan-400">
+                    <div class="font-bold text-white text-xl">11. Age & Emotion AI</div>
+                    <div class="text-xs text-cyan-200">Deep Learning Analysis (Might be slow)</div>
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setMode(modeName) {
+            fetch(`http://127.0.0.1:5000/set_mode/${modeName}`, { method: 'POST' })
+            .then(res => {
+                if(res.ok) {
+                    document.getElementById('status-bar').textContent = `Active Mode: ${modeName}`;
+                    document.getElementById('status-bar').className = "bg-blue-900 p-3 rounded-lg text-center text-white font-bold border border-blue-500";
+                }
+            })
+            .catch(err => console.error(err));
+        }
+    </script>
+</body>
+</html>
